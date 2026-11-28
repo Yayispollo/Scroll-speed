@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Cyber Neon Dash 2D</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #05050d;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    #game-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    
+    #hud {
+      position: absolute;
+      top: 24px;
+      left: 24px;
+      right: 24px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .hud-card {
+      background: rgba(13, 17, 33, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 14px;
+      padding: 12px 24px;
+      color: #ffffff;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 140px;
+    }
+
+    .hud-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #00f0ff;
+      margin-bottom: 4px;
+    }
+
+    .hud-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+    }
+
+    /* Pantalla de Game Over */
+    #overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(5, 5, 13, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .game-over-title {
+      font-size: 48px;
+      font-weight: 900;
+      color: #ff0055;
+      text-shadow: 0 0 20px rgba(ff, 0, 85, 0.6);
+      margin-bottom: 8px;
+      letter-spacing: 4px;
+    }
+
+    .game-over-sub {
+      font-size: 16px;
+      color: #a0a5c0;
+      margin-bottom: 24px;
+    }
+
+    .btn-restart {
+      background: linear-gradient(135deg, #00f0ff 0%, #7000ff 100%);
+      border: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 14px 36px;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn-restart:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0, 240, 255, 0.7);
+    }
+
+   
+    #help-hint {
+      position: absolute;
+      bottom: 24px;
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 13px;
+      letter-spacing: 1px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="game-container">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="hud">
+      <div class="hud-card">
+        <span class="hud-title">Velocidad</span>
+        <span class="hud-value" id="speedText">0 <small style="font-size: 14px;">km/h</small></span>
+      </div>
+      <div class="hud-card">
+        <span class="hud-title">Puntuación</span>
+        <span class="hud-value" id="scoreText">0</span>
+      </div>
+    </div>
+
+    <div id="overlay">
+      <h1 class="game-over-title">GAME OVER</h1>
+      <p class="game-over-sub" id="finalScoreText">Puntuación final: 0</p>
+      <button class="btn-restart" id="restartBtn">REINICIAR (ESPACIO)</button>
+    </div>
+
+    <div id="help-hint">Mueve el mouse para girar • Gira la rueda para acelerar</div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
